@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carteles QR</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4efe9;color:#241912;font:400 15px/1.45 Outfit,system-ui,sans-serif}
+.ct{max-width:700px;margin:0 auto;padding:20px 16px}h1{font:400 36px 'Bebas Neue',Impact,sans-serif;margin:0 0 10px}
+.row{display:flex;gap:10px;margin-bottom:12px}.row>*{flex:1}label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}
+input{width:100%;border:1.5px solid #d9cbbb;border-radius:12px;padding:11px;font:inherit}
+.sg{display:flex;gap:8px}.sg button{flex:1;border:1.5px solid #d9cbbb;background:#fff;border-radius:12px;padding:11px;font:600 15px Outfit,sans-serif;cursor:pointer}.sg .on{background:#f26a1b;border-color:#f26a1b;color:#fff}.sg .on.c{background:#eaa91f;border-color:#eaa91f;color:#1c1408}
+.pb{width:100%;border:0;border-radius:12px;background:#241912;color:#fff;font:700 16px Outfit,sans-serif;padding:14px;cursor:pointer}
+.tip{font-size:13.5px;color:#6f6054}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;max-width:1000px;margin:10px auto;padding:0 16px}
+.cd{container-type:inline-size;aspect-ratio:97/136.5;background:#1c1613;color:#fff;border-radius:3cqw;padding:7cqw 8cqw;display:flex;flex-direction:column;align-items:center;text-align:center;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid;overflow:hidden}
+.cd img{height:17cqw;display:block}.lg{font:400 15cqw/1 'Bebas Neue',Impact,sans-serif;height:17cqw;display:flex;align-items:center}.lg span{font-size:6cqw;letter-spacing:1.5cqw;margin-right:2.5cqw}.lg b{font-weight:400;color:var(--b)}
+.hl{font:400 10.5cqw/1 'Bebas Neue',Impact,sans-serif;margin:6cqw 0 5cqw}.hl b{font-weight:400;color:var(--b)}
+.qb{background:#fff;border-radius:4cqw;padding:3.5cqw;width:62cqw;height:62cqw}.qb svg{width:100%;height:100%;display:block}
+.mz{margin-top:5cqw;background:var(--b);color:var(--o);border-radius:99cqw;padding:1cqw 10cqw;font:400 17cqw/1.05 'Bebas Neue',Impact,sans-serif}
+.sm{margin-top:auto;font-size:4.2cqw;color:#d8c9ba}
+@media print{@page{margin:0}body{background:#fff}.ct{display:none}.gr{grid-template-columns:97mm 97mm;gap:0;margin:0;padding:3mm 0 0;justify-content:center;max-width:none}.cd{width:97mm;height:136.5mm;aspect-ratio:auto;border-radius:0}}
+</style></head><body>
+<div class="ct"><h1>Carteles QR de mesa</h1>
+<div class="row"><div><label>Negocio</label><div class="sg" id="sg"><button class="on" data-b="e">Emanuel</button><button data-b="c">Caney</button></div></div><div><label for="nm">Número de mesas</label><input id="nm" type="number" min="1" max="60" value="10"></div></div>
+<label for="ur">Enlace base</label><input id="ur" value="https://danieljolleypereira-sudo.github.io/pedidos/"><p class="tip">Activa <b>Gráficos de fondo</b>, márgenes en <b>Ninguno</b> y escala 100 %. Salen 4 carteles por hoja, carta o A4.</p>
+<button class="pb" onclick="print()">Imprimir / Guardar PDF</button></div>
+<div class="gr" id="gr"></div>
+<script>
+const B={e:{u:'emanuel.html',c:'#f26a1b',o:'#fff'},c:{u:'caney.html',c:'#eaa91f',o:'#1c1408'}};
+let k='e',LOGO='';const $=s=>document.querySelector(s);
+fetch('carteles.html').then(r=>r.text()).then(t=>{const m=t.match(/const LOGO='([^']+)'/);if(m){LOGO=m[1];go()}}).catch(()=>{});
+function qr(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}"/></svg>`}
+function hd(){return k=='e'?'<div class="lg"><span>SOMOS</span><b>EMANUEL</b></div>':LOGO?'<img src="'+LOGO+'" alt="Caney">':'<div class="lg"><b>CANEY</b></div>'}
+function go(){const b=B[k],n=Math.max(1,Math.min(60,+$('#nm').value||1)),u=$('#ur').value.trim()+b.u;let h='';for(let i=1;i<=n;i++)h+=`<div class="cd" style="--b:${b.c};--o:${b.o}">${hd()}<div class="hl">Escanea, elige y <b>pide</b> desde tu mesa</div><div class="qb">${qr(u+'#mesa-'+i)}</div><div class="mz">MESA ${i}</div><div class="sm">Te llevamos tu pedido a la mesa</div></div>`;$('#gr').innerHTML=h}
+$('#sg').onclick=e=>{const x=e.target.closest('button');if(!x)return;k=x.dataset.b;document.querySelectorAll('#sg button').forEach(y=>{y.classList.toggle('on',y==x);y.classList.toggle('c',y==x&&k=='c')});go()};
+$('#nm').oninput=go;$('#ur').oninput=go;go();
+</script></body></html>
