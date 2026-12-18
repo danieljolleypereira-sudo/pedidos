@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Somos Emanuel · Pide aquí</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf3ea;--card:#fff;--ink:#251a12;--mut:#7c6b5d;--or:#f26a1b;--ln:#eddccc;--hd:#1c1613;--chip:#fff0e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15100d;--card:#211a16;--ink:#f7ece1;--mut:#ab9a8a;--ln:#372d26;--hd:#0c0908;--chip:#33241b}}
+:root[data-theme=dark]{--bg:#15100d;--card:#211a16;--ink:#f7ece1;--mut:#ab9a8a;--ln:#372d26;--hd:#0c0908;--chip:#33241b}
+*{box-sizing:border-box}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.4 Outfit,system-ui,sans-serif;padding-bottom:90px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:30}
+header{background:var(--hd);color:#fff;padding:22px 18px 16px}
+.lg{font:400 44px/0.95 'Bebas Neue',Impact,sans-serif;letter-spacing:1px}.lg b{color:var(--or);font-weight:400}
+header p{margin:6px 0 0;color:#cdbcae;font-size:13px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hd);display:flex;gap:8px;overflow-x:auto;padding:0 14px 12px;scrollbar-width:none}
+nav a{flex:none;color:#e9ddd2;text-decoration:none;padding:7px 14px;border-radius:20px;background:#2d241e;font-weight:600;font-size:14px}
+nav a.on{background:var(--or);color:#fff}
+main{max-width:640px;margin:0 auto;padding:0 14px}
+h2{font:400 32px/1 'Bebas Neue',Impact,sans-serif;margin:26px 0 4px;letter-spacing:.5px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 8px}
+.it{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 12px 12px 14px;margin-top:8px}
+.it .t{flex:1;min-width:0}.it b{font-weight:600;display:block}.it small{color:var(--mut);display:block;font-size:12.5px;margin-top:2px}
+.pr{font-weight:700;color:var(--or);margin-top:4px;display:block}
+.ad{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--or);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.ad:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.ov{position:fixed;inset:0;background:#000a;z-index:40;display:none;align-items:flex-end;justify-content:center}.ov.on{display:flex}
+.sh{background:var(--bg);width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}@media(prefers-reduced-motion:reduce){.sh{animation:none}}
+.sh h3{font:400 30px/1 'Bebas Neue',Impact,sans-serif;margin:0 0 2px}
+.sh h4{margin:16px 0 6px;font-size:14px}
+.chs{display:flex;flex-wrap:wrap;gap:7px}
+.c{border:1.5px solid var(--ln);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 12px;font:600 13.5px Outfit,sans-serif;cursor:pointer}
+.c.on{background:var(--or);border-color:var(--or);color:#fff}
+input,textarea,select{width:100%;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 12px;font:400 15px Outfit,sans-serif}
+textarea{resize:vertical;min-height:64px}label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+.q{display:flex;align-items:center;gap:12px}.q button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.q span{min-width:20px;text-align:center;font-weight:700}
+.go{width:100%;margin-top:18px;border:0;border-radius:14px;background:var(--or);color:#fff;font:700 16px Outfit,sans-serif;padding:15px;cursor:pointer}
+.go.wa{background:#1fa855}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:none}
+.bar.on{display:block}.bar button{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;width:100%;border:0;border-radius:16px;background:var(--or);color:#fff;font:700 16px Outfit,sans-serif;padding:15px 18px;box-shadow:0 6px 22px #0005;cursor:pointer}
+.ln{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}.ln .t{flex:1}.ln small{display:block;color:var(--mut);font-size:12.5px}
+.seg{display:flex;gap:8px}.seg .c{flex:1;text-align:center;border-radius:12px;padding:11px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-top:14px}
+.er{color:#d33;font-size:13.5px;margin-top:10px;min-height:18px}.nt{color:var(--mut);font-size:12.5px;margin:8px 0 0}
+</style></head><body>
+<header><div class="lg">Somos <b>Emanuel</b></div><p>Arma tu pedido y lo enviamos directo a la cocina por WhatsApp.<br>Av. 21 entre calle 8 y 9, Sierra Maestra</p></header>
+<nav id="nv"></nav><main id="mn"></main>
+<div class="bar" id="br"><button onclick="co()"><span id="bc"></span><span id="bt"></span></button></div>
+<div class="ov" id="ov" onclick="if(event.target==this)cl()"><div class="sh" id="sh"></div></div>
+<script src="firebase-config.js"></script>
+<script>
+const ING=['Jamón','Maíz','Pepperoni','Chorizo','Pimentón','Cebolla','Tocineta','Champiñones'],PRE=['Borde de queso','Extra queso','Aceitunas negras'],CH=['Sin mayonesa','Sin salsa roja','Sin verduras','Sin cebolla'];
+const pz=(n,d,m,f,k)=>[[n+' · Mediana',m,d,k],[n+' · Familiar',f,d,k]];
+const P=(pre,arr,k)=>arr.map(a=>[pre+a[0],a[1],a[2]||'',k]);
+const M=[
+{c:'Pizzas',s:'Mediana o familiar. Agrega ingredientes extra al pedirla.',a:'P',i:[...pz('Sencilla','Un ingrediente a tu elección',5,6,'p1'),...pz('Nápoles / Extra queso','',5,6,'px'),...pz('Cuatro estaciones','',6,8,'px'),...pz('La Favorita','Tocineta, jamón, pepperoni y borde de queso',8,10,'px'),['Caja para pizza',1,'','']]},
+{c:'Combos pizza',s:'No incluyen la caja para llevar.',a:'P',k:'nt',i:[['Combo sencillo',7,'1 pizza familiar + 1 ingrediente + bebida 1,5 L'],['Combo para dos',8,'1 pizza mediana + 4 tequeños con salsa + bebida 1,5 L'],['Combo resuelto',10,'1 pizza familiar + 2 ingredientes + 8 tequeños con salsa + bebida 1,5 L'],['Combo dúo',13,'2 pizzas familiares + 1 ingrediente por pizza + bebida 1,5 L'],['Combo familiar',16,'2 pizzas familiares + 1 ingrediente por pizza + 10 tequeños con salsa + bebida 1,5 L'],['Combo especial Emanuel',16,'1 pizza familiar con tocineta, maíz, pepperoni, jamón, pimentón, cebolla, aceitunas negras, extra queso y borde de queso + 12 tequeños con salsa + refresco 1,5 L'],['Combo dúo extra (lunes y jueves)',15,'2 pizzas familiares de 1 ingrediente + 1 pizza mediana de jamón + refresco 1,5 L']]},
+{c:'Hamburguesas',a:'C',k:'ch',i:[['Junior de carne',1.3],['Junior de pollo o lomito',1.5],['Whopper sencilla de carne',3.5],['Whopper sencilla de pollo o lomito',3.5],['Whopper especial mixta',7],['Whopper especial doble carne',7],['Whopper especial de pollo o lomito',7]]},
+{c:'Patacones y pepitos',a:'C',k:'ch',i:P('Patacón/Pepito · ',[['Mixto',7],['Pollo o lomito',7],['Carne mechada',7],['Pernil horneado',8]])},
+{c:'Cabimeras',a:'C',k:'ch',i:P('Cabimera · ',[['Mixta',7],['Pollo o lomito',7],['Carne mechada',7],['Pernil horneado',8]])},
+{c:'Salchipapas',a:'C',k:'ch',i:P('Salchipapa ',[['pequeña',3],['mediana',4],['especial',8]])},
+{c:'Panes rellenos',a:'C',k:'ch',i:P('Pan · ',[['Huevo',1],['Queso',1.2],['Salchicha',1],['Salchiqueso',1.5],['Jamón y queso',1.5],['Pollo o lomito',3],['Carne mechada',3],['Chorizo ahumado',2],['Pernil horneado',4]])},
+{c:'Arepas rellenas',a:'C',k:'ch',i:P('Arepa · ',[['Queso',1.2],['Jamón y queso',1.5],['Pollo o lomito',3],['Carne mechada',3],['Chorizo ahumado',2],['Pernil horneado',4]])},
+{c:'Papas fritas',a:'C',i:[['Papas 150 g',1.5],['Papas 200 g',2],['Papas 400 g',4],['Papas 500 g',5],['Papas fritas y pollo frito',4]]},
+{c:'Combos',s:'Cuéntanos tus preferencias (sabor del refresco, pollo o lomito) en la nota.',a:'C',k:'nt',i:[['2 Juniors de carne',3,'+ refresco 350 ml'],['2 Juniors de pollo o lomito',3.5,'+ refresco 350 ml'],['10 Juniors de carne',13,'+ refresco 1,5 L'],['10 Juniors de pollo o lomito',15,'+ refresco 1,5 L'],['1 Whopper sencilla',4.5,'+ papas fritas + refresco 350 ml'],['2 Whoppers sencillas',9,'+ 200 g de papas + 2 refrescos 350 ml'],['4 Whoppers sencillas',15,'+ refresco 1,5 L'],['1 Whopper de pollo crispy',5.5,'+ papas fritas + refresco 350 ml'],['2 perros calientes',2.5,'+ refresco 350 ml'],['10 perros calientes',10,'+ refresco 1,5 L'],['2 salchiquesos',3.5,'+ refresco 350 ml'],['2 piezas especiales',14,'Hamburguesas, pepitos, patacones o cabimeras + 2 bebidas 350 ml'],['10 mini tequeños',3,'+ salsa'],['20 mini tequeños',7,'+ salsa + refresco 1,5 L'],['40 mini tequeños',12,'+ salsa + refresco 1,5 L'],['Sombrero especial',22,'Filet de pollo, lomito, carne, chorizo ahumado, quesos, huevo, tocineta, papitas, jamón ahumado, salsas y verduras + bebida 1,5 L. Pesa 2,6 kg aprox. (4 personas)'],['Sombrero especial · para llevar',24,'Igual que el sombrero especial, en caja para llevar']]},
+{c:'Bebidas',a:'C',i:[['Refresco 350 ml',.75],['Refresco 1 L',1.5],['Refresco 1,5 L',2],['Té de limón',2],['Agua pequeña',1.25],['Speed Max',.75]]}
+];
+const AR={P:'🍕 PIZZERÍA',C:'🍔 COCINA'},WA='584146762112';
+const T=[];M.forEach(c=>c.i.forEach(x=>T.push({n:x[0],p:x[1],d:x[2]||'',k:x[3]!==undefined&&x[3]!==''?x[3]:(x[3]===''?'':c.k||''),a:c.a})));
+const $=s=>document.querySelector(s),r=n=>Math.round(n*100)/100,f=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2).replace('.',',')),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MS=(location.hash.match(/^#mesa-(\d{1,3})$/)||[])[1]||'';if(MS)document.querySelector('header p').insertAdjacentHTML('afterbegin','<b>Mesa '+MS+'</b> · ');
+let cart=[],S,F={n:'',t:'rec',a:'',pay:'Efectivo',ph:'',bk:'',nt:''},er='';
+(()=>{let h='',v='',k=0;M.forEach((c,j)=>{v+=`<a href="#s${j}">${c.c}</a>`;h+=`<h2 id="s${j}">${c.c}</h2>`+(c.s?`<p class="sub">${c.s}</p>`:'');c.i.forEach(()=>{const t=T[k];h+=`<div class="it"><div class="t"><b>${e(t.n)}</b>${t.d?`<small>${e(t.d)}</small>`:''}<span class="pr">${f(t.p)}</span></div><button class="ad" aria-label="Agregar ${e(t.n)}" onclick="op(${k})">+</button></div>`;k++})});$('#nv').innerHTML=v;$('#mn').innerHTML=h;
+const L=[...document.querySelectorAll('nav a')];L.forEach(a=>a.onclick=()=>{L.forEach(x=>x.classList.remove('on'));a.classList.add('on')});L[0].classList.add('on')})();
+function tot(){return r(cart.reduce((s,l)=>s+l.p*l.q,0))}
+function bar(){const n=cart.reduce((s,l)=>s+l.q,0);$('#br').classList.toggle('on',n>0);$('#bc').textContent=`Ver pedido (${n})`;$('#bt').textContent=f(tot())}
+function cl(){$('#ov').classList.remove('on')}
+function show(h){$('#sh').innerHTML=h;$('#ov').classList.add('on')}
+function add(t,p,o,q){const x=cart.find(l=>l.n==t.n&&l.o==o&&l.p==p);x?x.q+=q:cart.push({n:t.n,p,o,q,a:t.a});bar()}
+function op(i){const t=T[i];if(!t.k){add(t,t.p,'',1);return}S={i,q:1,inc:t.k=='p1'?ING[0]:null,ex:[],ch:[],nt:''};dr()}
+function ep(){return r(S.ex.reduce((s,x)=>s+(PRE.includes(x)?1.5:1),0))}
+function dr(){const t=T[S.i],k=t.k,ch=(a,sel,fn)=>`<div class="chs">${a.map(x=>`<button class="c ${sel(x)?'on':''}" onclick="${fn}('${x}')">${x}</button>`).join('')}</div>`;
+let h=`<h3>${e(t.n)}</h3><small style="color:var(--mut)">${e(t.d)}</small>`;
+if(k=='p1')h+=`<h4>Tu ingrediente (incluido)</h4>`+ch(ING,x=>S.inc==x,'si');
+if(k=='p1'||k=='px')h+=`<h4>Ingredientes extra</h4>`+ch([...ING,...PRE].map(x=>x),x=>S.ex.includes(x),'sx').replace(/>(Borde de queso|Extra queso|Aceitunas negras)</g,'>$1 +1,50$<').replace(/>(Jamón|Maíz|Pepperoni|Chorizo|Pimentón|Cebolla|Tocineta|Champiñones)</g,'>$1 +1$<');
+if(k=='ch')h+=`<h4>Personalízalo</h4>`+ch(CH,x=>S.ch.includes(x),'sc');
+h+=`<label for="nn">${k=='nt'?'Preferencias del combo':'Nota para la cocina'} (opcional)</label><textarea id="nn" oninput="S.nt=this.value" placeholder="${k=='nt'?'Ej. refresco de cola, pizza de pepperoni':'Ej. bien tostada, poco picante'}">${e(S.nt)}</textarea>`;
+h+=`<div class="q" style="margin-top:16px"><button onclick="sq(-1)" aria-label="Menos">−</button><span>${S.q}</span><button onclick="sq(1)" aria-label="Más">+</button></div><button class="go" onclick="ok()">Agregar · ${f(r((t.p+ep())*S.q))}</button>`;show(h)}
+function tg(a,x){const i=a.indexOf(x);i<0?a.push(x):a.splice(i,1);dr()}
+function si(x){S.inc=x;dr()}function sx(x){tg(S.ex,x)}function sc(x){tg(S.ch,x)}function sq(d){S.q=Math.max(1,S.q+d);dr()}
+function ok(){const t=T[S.i],o=[S.inc?'Ingrediente: '+S.inc:'',S.ex.length?'Extra: '+S.ex.join(', '):'',...S.ch,S.nt.trim()?'Nota: '+S.nt.trim():''].filter(Boolean).join(' · ');add(t,r(t.p+ep()),o,S.q);cl()}
+function ql(i,d){cart[i].q+=d;if(cart[i].q<1)cart.splice(i,1);bar();cart.length?co():cl()}
+function co(){if(!cart.length)return;const del=!MS&&F.t=='del';
+let h=`<h3>Tu pedido</h3>`+cart.map((l,i)=>`<div class="ln"><div class="t"><b>${e(l.n)}</b>${l.o?`<small>${e(l.o)}</small>`:''}<small>${f(l.p)} c/u</small></div><div class="q"><button onclick="ql(${i},-1)" aria-label="Menos">−</button><span>${l.q}</span><button onclick="ql(${i},1)" aria-label="Más">+</button></div></div>`).join('')+
+`<div class="tot"><span>Total</span><span>${f(tot())}</span></div>
+<label for="fn">Tu nombre</label><input id="fn" value="${e(F.n)}" oninput="F.n=this.value" autocomplete="name">
+${MS?`<p class="nt"><b>Mesa ${MS}</b>: llevamos tu pedido a la mesa.</p>`:`<label>¿Cómo lo recibes?</label><div class="seg"><button class="c ${del?'':'on'}" onclick="F.t='rec';co()">Retiro en local</button><button class="c ${del?'on':''}" onclick="F.t='del';co()">Delivery</button></div>`}`+
+(del?`<label for="fa">Dirección</label><input id="fa" value="${e(F.a)}" oninput="F.a=this.value" autocomplete="street-address"><p class="nt">El costo del delivery lo confirmamos por WhatsApp.</p>`:'')+
+`<label for="fp">Forma de pago</label><select id="fp" onchange="F.pay=this.value;co()">${['Efectivo','Pago móvil C2P','Pago móvil','Punto de venta','Zelle','Otro'].map(x=>`<option ${F.pay==x?'selected':''}>${x}</option>`).join('')}</select>
+${F.pay=='Pago móvil C2P'?`<label for="fh">Teléfono para el cobro C2P</label><input id="fh" type="tel" value="${e(F.ph)}" oninput="F.ph=this.value" placeholder="0414-0000000"><label for="fk">Tu banco</label><input id="fk" value="${e(F.bk)}" oninput="F.bk=this.value"><p class="nt">Te enviaremos el cobro C2P a ese número y tú lo autorizas con tu clave.</p>`:''}<div class="er" id="er">${er}</div><button class="go wa" onclick="sd()">Enviar pedido por WhatsApp</button>`;show(h)}
+function sd(){er='';if(!F.n.trim())er='Escribe tu nombre para enviar el pedido.';else if(!MS&&F.t=='del'&&!F.a.trim())er='Escribe la dirección de entrega.';else if(F.pay=='Pago móvil C2P'&&(!F.ph.trim()||!F.bk.trim()))er='Para el pago C2P escribe tu teléfono y tu banco.';if(er){co();return}
+const g={P:[],C:[]};cart.forEach(l=>g[l.a].push(`• ${l.q}x ${l.n}${l.o?` (${l.o})`:''} — ${f(r(l.p*l.q))}`));
+let m=`*Pedido · Somos Emanuel*\n👤 ${F.n.trim()}\n📍 ${MS?'*MESA '+MS+'*':F.t=='del'?'Delivery: '+F.a.trim():'Retiro en local'}\n💳 ${F.pay}${F.pay=='Pago móvil C2P'?` (Tel: ${F.ph.trim()} · Banco: ${F.bk.trim()})`:''}\n`;
+['P','C'].forEach(k=>{if(g[k].length)m+=`\n*${AR[k]}*\n`+g[k].join('\n')+'\n'});
+m+=`\n*TOTAL: ${f(tot())}*`;const a=document.createElement('a');a.href=`https://wa.me/${WA}?text=`+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+
+const BRAND='emanuel';
+async function saveOrder(o){const B='https://www.gstatic.com/firebasejs/10.12.2/';const[{initializeApp},{getFirestore,collection,addDoc,serverTimestamp}]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-firestore.js')]);await addDoc(collection(getFirestore(initializeApp(FB)),'orders'),{...o,createdAt:serverTimestamp()})}
+const _sd=sd;
+sd=async function(){er='';if(!F.n.trim())er='Escribe tu nombre para enviar el pedido.';else if(!MS&&F.t=='del'&&!F.a.trim())er='Escribe la dirección de entrega.';else if(F.pay=='Pago móvil C2P'&&(!F.ph.trim()||!F.bk.trim()))er='Para el pago C2P escribe tu teléfono y tu banco.';
+if(er){co();return}if(!window.FB||!FB.apiKey)return _sd();
+const c2=F.pay=='Pago móvil C2P',st={};cart.forEach(l=>st[l.a]='nuevo');
+try{await saveOrder({brand:BRAND,mesa:MS,name:F.n.trim(),type:MS?'mesa':F.t,addr:MS||F.t!='del'?'':F.a.trim(),pay:F.pay,tel:c2?F.ph.trim():'',bank:c2?F.bk.trim():'',items:cart.map(l=>({n:l.n,q:l.q,o:l.o||'',p:l.p,a:l.a})),total:tot(),st});
+const m=MS?'Llevamos tu pedido a la <b>mesa '+MS+'</b>.':'Te avisaremos cuando esté listo.';cart=[];bar();show('<h3>¡Pedido enviado!</h3><p>La cocina ya recibió tu pedido. '+m+'</p><button class="go" onclick="cl()">Listo</button>')}
+catch(x){console.error(x);_sd()}}
+</script></body></html>

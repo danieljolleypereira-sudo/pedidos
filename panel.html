@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panel de cocina</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe9;--card:#fff;--ink:#241912;--mut:#76675a;--ln:#e2d6c8;--or:#f26a1b}
+@media(prefers-color-scheme:dark){:root{--bg:#14100d;--card:#211a16;--ink:#f6ece0;--mut:#b0a091;--ln:#3a2f26}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.4 Outfit,system-ui,sans-serif}
+h1{font:400 32px 'Bebas Neue',Impact,sans-serif;margin:0}.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--bg);z-index:5}
+.fl{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px}.fl button,.ou{border:1.5px solid var(--ln);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 15px;font:600 14px Outfit,sans-serif;cursor:pointer}.fl button.on{background:var(--or);border-color:var(--or);color:#fff}
+#ls{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));padding:4px 16px 40px}
+.cd{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px}.cd header{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.mz{font:400 30px/1 'Bebas Neue',Impact,sans-serif;color:var(--or)}.cd header small{width:100%;color:var(--mut)}.mt{margin:6px 0 0;font-size:13.5px;color:var(--mut)}
+.cd section{margin-top:12px;border-top:1px dashed var(--ln);padding-top:10px}h4{margin:0 0 6px;font-size:13px}ul{margin:0;padding:0;list-style:none}li{padding:3px 0}li small{display:block;color:var(--mut)}
+.s{width:100%;margin-top:10px;border:0;border-radius:12px;padding:13px;font:700 15px Outfit,sans-serif;cursor:pointer;color:#fff;background:#d33}.s.preparando{background:#e29a0b}.s.listo{background:#1fa855}.s.entregado{background:#8a8077;cursor:default}
+form{max-width:340px;margin:12vh auto;padding:0 18px}input{width:100%;margin:6px 0 12px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;font:400 16px Outfit,sans-serif}
+.go{width:100%;border:0;border-radius:12px;background:var(--or);color:#fff;font:700 16px Outfit,sans-serif;padding:14px;cursor:pointer}.er{color:#d33;min-height:20px}.em{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+</style></head><body>
+<form id="lg" hidden><h1>Panel de cocina</h1><p class="er" id="er"></p><label for="em">Correo</label><input id="em" type="email" autocomplete="username"><label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password"><button class="go">Entrar</button></form>
+<div id="ap" hidden><div class="bar"><h1>Pedidos</h1><button class="ou" id="so">Salir</button></div>
+<div class="fl" id="fb"><button class="on" data-b="all">Ambos</button><button data-b="emanuel">Emanuel</button><button data-b="caney">Caney</button></div>
+<div class="fl" id="fa"><button class="on" data-a="all">Todas las áreas</button><button data-a="P">🍕 Pizzería</button><button data-a="C">🍽️ Cocina</button><button data-a="done" id="dn">Ver entregados</button></div>
+<main id="ls"></main></div>
+<script src="firebase-config.js"></script>
+<script type="module">
+const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),f=n=>'$'+(Number.isInteger(n)?n:Number(n).toFixed(2).replace('.',','));
+if(!window.FB||!FB.apiKey){$('#lg').hidden=false;$('#lg').innerHTML='<h1>Panel de cocina</h1><p>Falta configurar <b>firebase-config.js</b> (ver LEEME.md).</p>'}else{
+const V='https://www.gstatic.com/firebasejs/10.12.2/',{initializeApp}=await import(V+'firebase-app.js'),{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}=await import(V+'firebase-auth.js'),{getFirestore,collection,query,orderBy,limit,onSnapshot,updateDoc,doc}=await import(V+'firebase-firestore.js');
+const app=initializeApp(FB),au=getAuth(app),db=getFirestore(app),AR={P:'🍕 Pizzería',C:'🍽️ Cocina'},NX={nuevo:'preparando',preparando:'listo',listo:'entregado'},LB={nuevo:'Nuevo · Preparar',preparando:'Preparando · Marcar listo',listo:'Listo · Entregar',entregado:'Entregado ✓'};
+let orders=[],br='all',ar='all',done=false,first=true,un=null,ac;
+const t=o=>o.createdAt?o.createdAt.toMillis():Date.now();
+function beep(){try{ac=ac||new AudioContext();[0,.22].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=d?988:784;g.gain.setValueAtTime(.2,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.2);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.2)})}catch{}}
+function card({o,A}){const m=Math.max(0,Math.round((Date.now()-t(o))/60000)),hd=o.type=='mesa'?'MESA '+e(o.mesa):o.type=='del'?'DELIVERY':'RETIRO';
+let h=`<article class="cd"><header><b class="mz">${hd}</b><span>${e(o.name)}</span><small>${o.brand=='caney'?'Caney':'Emanuel'} · hace ${m} min</small></header>${o.type=='del'?`<p class="mt">📍 ${e(o.addr)}</p>`:''}<p class="mt">💳 ${e(o.pay)}${o.tel?` · ${e(o.tel)} · ${e(o.bank)}`:''} · <b>${f(o.total)}</b></p>`;
+A.forEach(a=>{const s=o.st[a];h+=`<section><h4>${AR[a]}</h4><ul>${(o.items||[]).filter(i=>i.a==a).map(i=>`<li><b>${e(i.q)}×</b> ${e(i.n)}${i.o?`<small>${e(i.o)}</small>`:''}</li>`).join('')}</ul><button class="s ${e(s)}" data-id="${e(o.id)}" data-a="${a}" data-s="${e(s)}">${LB[s]||e(s)}</button></section>`});return h+'</article>'}
+function render(){const L=orders.filter(o=>br=='all'||o.brand==br).map(o=>({o,A:Object.keys(o.st||{}).filter(a=>ar=='all'||a==ar)})).filter(x=>x.A.length&&(done||x.A.some(a=>x.o.st[a]!='entregado'))).sort((x,y)=>t(x.o)-t(y.o));$('#ls').innerHTML=L.length?L.map(card).join(''):'<p class="em">No hay pedidos activos.</p>'}
+function pick(box,key,fn){box.onclick=x=>{const b=x.target.closest('button');if(!b||!(key in b.dataset))return;fn(b);render()}}
+pick($('#fb'),'b',b=>{br=b.dataset.b;document.querySelectorAll('#fb button').forEach(y=>y.classList.toggle('on',y==b))});
+$('#fa').onclick=x=>{const b=x.target.closest('button');if(!b)return;if(b.id=='dn'){done=!done;b.classList.toggle('on',done)}else{ar=b.dataset.a;document.querySelectorAll('#fa button:not(#dn)').forEach(y=>y.classList.toggle('on',y==b))}render()};
+$('#ls').onclick=async x=>{const b=x.target.closest('.s');if(!b||!NX[b.dataset.s])return;b.disabled=true;try{await updateDoc(doc(db,'orders',b.dataset.id),{['st.'+b.dataset.a]:NX[b.dataset.s]})}catch(err){b.disabled=false;alert('No se pudo actualizar: '+err.code)}};
+$('#lg').onsubmit=async x=>{x.preventDefault();$('#er').textContent='';ac=ac||new AudioContext();try{await signInWithEmailAndPassword(au,$('#em').value.trim(),$('#pw').value)}catch{$('#er').textContent='Correo o contraseña incorrectos.'}};
+$('#so').onclick=()=>signOut(au);
+onAuthStateChanged(au,u=>{$('#lg').hidden=!!u;$('#ap').hidden=!u;if(un){un();un=null}if(!u)return;first=true;un=onSnapshot(query(collection(db,'orders'),orderBy('createdAt','desc'),limit(150)),s=>{if(!first&&s.docChanges().some(c=>c.type=='added'&&!c.doc.metadata.hasPendingWrites))beep();first=false;orders=s.docs.map(d=>({id:d.id,...d.data()}));render()},err=>{$('#ls').innerHTML='<p class="em">No se pudieron leer los pedidos ('+e(err.code)+').</p>'})});
+setInterval(render,30000)}
+</script></body></html>
