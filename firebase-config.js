@@ -1,0 +1,1 @@
+window.FB={apiKey:"AIzaSyA-UcGWv2BKpGNxZXRqM3EeiZtJEhW5pQg",authDomain:"somosemanuel.firebaseapp.com",projectId:"somosemanuel",storageBucket:"somosemanuel.firebasestorage.app",messagingSenderId:"667229025902",appId:"1:667229025902:web:5b014a16aaea52830d187f"};
